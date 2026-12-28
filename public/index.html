@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#143331" />
+    <title>Sultan Chronicles</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          aria-hidden="true"
+          width="38"
+          height="42"
+          viewBox="0 0 40 44"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle cx="20" cy="22" r="16" />
+          <path
+            d="M8 10L32 34M8 34L32 10M20 1L24 18L39 22L24 26L20 43L16 26L1 22L16 18Z"
+          />
+          <path
+            fill="currentColor"
+            d="M20 1V22L16 18ZM39 22H20L24 18ZM20 43V22L24 26ZM1 22H20L16 26Z"
+          /></svg
+        >Sultan Chronicles
+      </div>
+      <nav aria-label="Workspace">
+        <button data-go="atlas">Realms</button
+        ><button data-go="terrain">Terrain</button
+        ><button data-go="build" aria-label="Infrastructure">
+          <span class="full-label">Infrastructure</span
+          ><span class="compact-label">Build</span></button
+        ><button data-go="lorebook" aria-label="Lore and heroes">
+          <span class="full-label">Lore &amp; heroes</span
+          ><span class="compact-label">Lore</span></button
+        ><button data-go="feed">Chronicle</button
+        ><button data-go="war">War</button
+        ><button data-go="rules">Rules</button>
+      </nav>
+      <button id="era-clock" data-go="war" title="World clock &amp; war room"></button>
+      <button id="account-btn" title="Switch kingdom or sign out">Sign in</button>
+      <span id="status" role="status">Connecting</span>
+    </header>
+    <div id="diplomacy-popup" hidden role="alertdialog" aria-live="polite"></div>
+    <div id="login-screen" hidden role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <form id="login-form" class="login-card">
+        <small>Early 1500s Atlas</small>
+        <h2 id="login-title">Enter Sultan Chronicles</h2>
+        <p>Choose your Sultanate to claim, build, and rule. Locked realms require their ruler password.</p>
+        <label>Kingdom
+          <select id="login-realm"></select>
+        </label>
+        <label id="login-pass-wrap" hidden>Ruler password
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Enter password" />
+        </label>
+        <div id="login-error" role="alert"></div>
+        <div class="actions">
+          <button type="submit" class="primary" style="flex:1">Enter realm</button>
+          <button type="button" id="login-guest">Browse as guest</button>
+        </div>
+      </form>
+    </div>
+    <main>
+      <section class="map-pane" aria-label="World map">
+        <div id="viewport">
+          <div id="world">
+            <img
+              id="source"
+              src="/terrain.png"
+              width="1790"
+              height="1342"
+              fetchpriority="high"
+              draggable="false"
+              alt="Map of the eight realms"
+            />
+            <div id="marks"></div>
+          </div>
+          <div id="tip" role="status"></div>
+        </div>
+        <button id="map-retry" hidden>Retry detailed map</button>
+        <div class="map-controls">
+          <div id="zoom">
+            <button id="overview" title="Overview at 42%">42%</button
+            ><button id="minus" aria-label="Zoom out">−</button
+            ><input
+              type="range"
+              id="scale"
+              min="20"
+              max="400"
+              value="100"
+              aria-label="Map zoom"
+            /><button id="fit" title="Fit world" aria-label="Fit world"></button
+            ><button id="plus" aria-label="Zoom in">+</button>
+          </div>
+          <div id="views" role="group" aria-label="Map view">
+            <button data-view="normal" aria-pressed="true">Normal</button
+            ><button data-view="cities" aria-pressed="false">Cities</button
+            ><button data-view="territory" aria-pressed="false">Territory</button>
+          </div>
+          <button id="sites" aria-pressed="true">Original sites</button>
+        </div>
+      </section>
+      <aside aria-label="Atlas details"><div id="panel"></div></aside>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

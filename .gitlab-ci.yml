@@ -1,0 +1,18 @@
+default:
+  image: node:22-bookworm
+  before_script:
+    - npm ci --no-audit --no-fund
+
+verify:
+  stage: test
+  script:
+    - npm test
+
+publish-demo:
+  stage: deploy
+  script:
+    - npm run build
+  pages:
+    publish: dist
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
