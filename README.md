@@ -11,7 +11,7 @@ npm ci
 npm start
 ```
 
-Open http://localhost:4173. Choose a realm, then open the War room to expand. The first expansion establishes a foothold on land. Use Infrastructure to place settlements and connect them with routes. The replay page contains a small example.
+Open http://localhost:4173. Choose a realm, then open the War room to expand. The first expansion establishes a foothold on land. Use Infrastructure to place settlements and connect them with routes. The replay page shows the archived V1 campaign.
 
 The Node server stores the world in `atlas-data.json`. Set `ATLAS_DATA_FILE` to change that path. Back up the save before changing maps. The server binds to localhost by default. Anyone with access to the API can change records. Realm selection and browser locks are UI controls. Use the server only with trusted players on a private network.
 
@@ -38,3 +38,10 @@ To replace the map, update `public/map.png` at 1790 × 1342, install Pillow, run
 ## License
 
 The source code is available under the MIT License. Map artwork, textures and other creative assets are excluded from the code license.
+
+## Historical files
+
+- `archive-v1/` contains the original V1 map, tower coordinates, terrain mask, fleet, military and era modules. Copies of the shared terrain helpers let those modules resolve their imports against the V1 mask.
+- `v2/` preserves the second map and its mask generator.
+- The replay contains 294 archived entries. Author names have been removed and record UUIDs replaced consistently. It shows the archived records in timestamp order. Earlier revisions of edited or deleted records are unavailable.
+- `examples/terrain-save.json` is a standalone terrain fixture. Copy it to a new file and set `ATLAS_DATA_FILE` to that path to try it without replacing an existing save.

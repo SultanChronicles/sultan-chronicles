@@ -36,7 +36,7 @@ const colorOf = (r) =>
   REALM_COLORS[Math.abs(Number(r) || 0) % REALM_COLORS.length];
 const nameOf = (r) => BASE_REALMS[r] || "Realm #" + r;
 
-const raw = await (await fetch("./sample-replay.json")).json();
+const raw = await (await fetch("./archive-v1-data.json")).json();
 const events = Object.entries(raw || {})
   .map(([id, v]) => {
     let p = {};

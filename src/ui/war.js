@@ -103,7 +103,7 @@ export function renderWar({
     formatDuration(clock.nextSeasonMs) +
     " · 5 mins = 1 season (20 mins = 1 year)</div></div>" +
     '<div class="actions" style="margin:0 0 12px"><button class="primary" id="declare-war" style="flex:1">⚔ Declare war</button><button id="expand-land" style="flex:1">🏴 Expand</button><button id="sign-treaty" style="flex:1">📜 Treaty</button><button type=button data-go="fleet" style="flex:1">⛵ Fleet</button></div>' +
-    '<p style="margin:-6px 0 10px;font-size:12px"><a href="./replay.html" style="color:var(--pine);font-weight:600">📼 Watch sample replay →</a></p>' +
+    '<p style="margin:-6px 0 10px;font-size:12px"><a href="./replay.html" style="color:var(--pine);font-weight:600">📼 Watch archived V1 replay →</a></p>' +
     (() => {
       const ms = state.entries.find((e) => e.id === "match-state");
       const ended = /\bEnded:\s*yes\b/i.test(ms?.lore || "");

@@ -27,6 +27,8 @@ add("public", [
   "textures.json",
   "replay.html",
   "sample-replay.json",
+  "archive-v1-data.json",
+  "archive-v1-map.jpg",
 ]);
 add("src", [
   "app.js",

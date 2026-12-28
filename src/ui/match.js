@@ -108,7 +108,7 @@ export function bindMatchControls({ getSession, render, openLogin }) {
       "</div>" +
       '<table class="rules-table"><thead><tr><th>#</th><th>Realm</th><th>Land</th><th>Army</th><th>C/F/P</th><th>Wins</th></tr></thead><tbody>' +
       table +
-      '</tbody></table><div class="actions" style="flex-wrap:wrap"><a class="primary" href="./replay.html" style="padding:10px 14px;border-radius:6px;text-decoration:none;background:var(--pine);color:#fff">📼 Watch sample replay</a>' +
+      '</tbody></table><div class="actions" style="flex-wrap:wrap"><a class="primary" href="./replay.html" style="padding:10px 14px;border-radius:6px;text-decoration:none;background:var(--pine);color:#fff">📼 Watch archived V1 replay</a>' +
       (getSession()?.realm === 2
         ? '<button type=button id="summary-restart-match">🔄 Restart match</button>'
         : "") +
