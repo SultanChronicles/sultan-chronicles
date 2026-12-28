@@ -1,22 +1,45 @@
-import { assets } from "./scripts/assets.mjs";
-import { validStyle } from "./src/map/materials.js";
+import { validStyle } from "./materials.js";
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { readFileSync, writeFileSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { geography, brushes } from "./src/map/geography.js";
-import { placementError } from "./src/map/terrain.js";
-import { MAX_REALM, isCustomRealm, validRealmMeta } from "./src/game/realms.js";
+import { geography, brushes } from "./geography.js";
+import { placementError } from "./terrain.js";
+import { MAX_REALM, isCustomRealm, validRealmMeta } from "./realms.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-// Keep the original local module URLs available to existing clients.
-const routes = new Map(assets);
-for (const [url, asset] of assets) {
-  if (/^\/(game|map)\//.test(url))
-    routes.set("/" + url.split("/").pop(), asset);
-}
+const assets = new Map([
+  ["/index.html", "text/html"],
+  ["/style.css", "text/css"],
+  ["/app.js", "text/javascript"],
+  ["/bots.js", "text/javascript"],
+  ["/replay.js", "text/javascript"],
+  ["/replay.html", "text/html"],
+  ["/archive-v1-data.json", "application/json"],
+  ["/archive-v1-map.jpg", "image/jpeg"],
+  ["/icons.js", "text/javascript"],
+  ["/map.png", "image/png"],
+  ["/terrain.png", "image/png"],
+  ["/preview.jpg", "image/jpeg"],
+  ["/geography.js", "text/javascript"],
+  ["/landscape.js", "text/javascript"],
+  ["/materials.js", "text/javascript"],
+  ["/relief.js", "text/javascript"],
+  ["/summits.js", "text/javascript"],
+  ["/textures.json", "application/json"],
+  ["/terrain.js", "text/javascript"],
+  ["/sites.js", "text/javascript"],
+  ["/terrain-mask.js", "text/javascript"],
+  ["/realms.js", "text/javascript"],
+  ["/era.js", "text/javascript"],
+  ["/fleet.js", "text/javascript"],
+  ["/fronts.js", "text/javascript"],
+  ["/military.js", "text/javascript"],
+  ["/keys.js", "text/javascript"],
+  ["/terrain-cache.js","text/javascript"],["/map.js", "text/javascript"],
+]);
 const types = new Set([
   ...Object.keys(brushes),
   "realm",
@@ -100,19 +123,18 @@ export function createAtlasServer({
       const path = req.url.split("?")[0];
       if (path !== "/api") {
         const asset = path === "/" ? "/index.html" : path;
-        const resource = routes.get(asset);
-        if (!resource) fail(404, "Not found");
+        if (!assets.has(asset)) fail(404, "Not found");
         if (req.method !== "GET" && req.method !== "HEAD")
           fail(405, "Method not allowed");
         let content;
         try {
-          content = readFileSync(join(root, resource.file));
+          content = readFileSync(join(root, asset.slice(1)));
         } catch (error) {
           if (error.code === "ENOENT") fail(404, "Not found");
           throw error;
         }
         res.writeHead(200, {
-          "Content-Type": resource.type,
+          "Content-Type": assets.get(asset),
           "Content-Length": content.length,
         });
         return res.end(req.method === "HEAD" ? undefined : content);
@@ -196,9 +218,7 @@ export function createAtlasServer({
         fail(400, "Invalid realm or type");
       if (
         typeof name !== "string" ||
-        (!name.trim() &&
-          !Object.hasOwn(brushes, type) &&
-          !(type === "realm" && isCustomRealm(realm))) ||
+        (!name.trim() && !Object.hasOwn(brushes, type) && !(type === "realm" && isCustomRealm(realm))) ||
         ![author, lore, culture].every((value) => typeof value === "string")
       ) {
         fail(400, "Invalid entry text");
@@ -226,12 +246,8 @@ export function createAtlasServer({
       ) {
         fail(409, "Realm already claimed");
       }
-      const landing =
-        type === "region" && /^[a-f0-9-]{36}$/.test(landingKey)
-          ? landingKey
-          : null;
-      if (!id && landing && entries.some((e) => e.id === landing))
-        fail(409, "Landing already recorded");
+      const landing = type === "region" && /^[a-f0-9-]{36}$/.test(landingKey) ? landingKey : null;
+      if (!id && landing && entries.some(e => e.id === landing)) fail(409, "Landing already recorded");
       const entry = {
         id: id ?? landing ?? randomUUID(),
         version: (previous?.version ?? 0) + 1,

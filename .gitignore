@@ -15,6 +15,6 @@ firebase*.json
 database.rules.json
 src/cloud.js
 src/hosted-runtime.js
-archive*/
-public/archive*
-v2/
+archive-v1/rtdb-backup.json
+cloud.js
+hosted-runtime.js
